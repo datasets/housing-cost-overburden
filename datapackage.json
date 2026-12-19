@@ -176,7 +176,13 @@
           "x": {
             "field": "r",
             "type": "quantitative",
-            "title": "Population in households spending over 40% of income on housing (%)"
+            "title": "Share of population (%)",
+            "scale": {
+              "domain": [
+                0,
+                32
+              ]
+            }
           },
           "color": {
             "field": "kind",
