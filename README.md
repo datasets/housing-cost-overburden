@@ -1,4 +1,4 @@
-The share of people in each European country whose household spends more than 40% of disposable income on housing, every year since 2003, by poverty status and age. In 2025 it was 26% in Greece, more than three times the EU rate of 7.6%. From Eurostat, updated annually.
+One in four people in Greece live in households that spend more than 40% of their disposable income on housing, more than three times the EU rate of 7.6% (2025). The share of people so overburdened in each European country, every year since 2003, by poverty status and age. From Eurostat, updated annually.
 
 ## What stands out
 
