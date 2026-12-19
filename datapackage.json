@@ -1,0 +1,211 @@
+{
+  "name": "housing-cost-overburden",
+  "title": "Housing cost overburden in Europe",
+  "description": "The share of people in each European country whose household spends more than 40% of disposable income on housing, every year since 2003, by poverty status and age. In 2025 it was 26% in Greece, more than three times the EU rate of 7.6%.",
+  "keywords": [
+    "housing cost overburden",
+    "housing affordability europe",
+    "eurostat housing",
+    "rent burden",
+    "eu-silc",
+    "housing costs income"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Source: Eurostat (ilc_lvho07a).",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Housing cost overburden rate by age, sex and poverty status (ilc_lvho07a)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho07a/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 430,
+    "gate": {
+      "resources": {
+        "overburden": {
+          "minRows": 700,
+          "key": [
+            "geo",
+            "year"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/housing-cost-overburden.csv",
+      "name": "overburden",
+      "title": "Housing cost overburden rate by country and year, with poverty-status and age splits",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "geo",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (EU-SILC survey year)."
+          },
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat geography code (EL Greece, UK United Kingdom; EU27_2020 the EU aggregate)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or the EU."
+          },
+          {
+            "name": "overburden_rate",
+            "type": "number",
+            "description": "Share of the population living in households where total housing costs (net of housing allowances) are more than 40% of disposable income (net of housing allowances), percent, everyone.",
+            "unit": "percent"
+          },
+          {
+            "name": "overburden_rate_below_poverty_line",
+            "type": "number",
+            "description": "The same, people below the at-risk-of-poverty threshold (60% of national median equivalised income).",
+            "unit": "percent"
+          },
+          {
+            "name": "overburden_rate_above_poverty_line",
+            "type": "number",
+            "description": "The same, people above that threshold.",
+            "unit": "percent"
+          },
+          {
+            "name": "overburden_rate_under_18",
+            "type": "number",
+            "description": "The same, under-18s.",
+            "unit": "percent"
+          },
+          {
+            "name": "overburden_rate_18_64",
+            "type": "number",
+            "description": "The same, aged 18-64.",
+            "unit": "percent"
+          },
+          {
+            "name": "overburden_rate_65_plus",
+            "type": "number",
+            "description": "The same, aged 65 and over.",
+            "unit": "percent"
+          },
+          {
+            "name": "flags",
+            "type": "string",
+            "description": "Eurostat flags on any value that year: b break in series, e estimated, p provisional, u low reliability."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ranked",
+      "title": "One in four people in Greece live in households spending over 40% of income on housing, more than three times the EU rate",
+      "description": "Share of the population living in households spending more than 40% of disposable income on housing, 2025, by country (Eurostat, EU-SILC). EU 7.6%; countries without 2025 figures are not shown.",
+      "resources": [
+        "overburden"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 520,
+        "transform": [
+          {
+            "filter": "toNumber(datum.year) === 2025"
+          },
+          {
+            "calculate": "toNumber(datum.overburden_rate)",
+            "as": "r"
+          },
+          {
+            "calculate": "datum.geo === 'EU27_2020' ? 'EU' : 'country'",
+            "as": "kind"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 10
+            },
+            "encoding": {
+              "text": {
+                "field": "r",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "r",
+              "op": "max",
+              "order": "descending"
+            }
+          },
+          "x": {
+            "field": "r",
+            "type": "quantitative",
+            "title": "Population in households spending over 40% of income on housing (%)"
+          },
+          "color": {
+            "field": "kind",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "country",
+                "EU"
+              ],
+              "range": [
+                "#111827",
+                "#b91c1c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "title": "Country"
+            },
+            {
+              "field": "r",
+              "title": "%",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
